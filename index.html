@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مولد باركود أ/ فاطمة الاسمري</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-gold: #c5a059;
+            --dark-blue: #1a1a2e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 95%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        h1 { color: var(--primary-gold); font-size: 20px; margin-bottom: 20px; }
+
+        /* منطقة أيقونات الرفع */
+        .tools-label { font-size: 13px; color: var(--primary-gold); margin-bottom: 10px; display: block; text-align: right; }
+        
+        .upload-tools {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            border-radius: 12px;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .tool-btn:hover {
+            background: rgba(197, 160, 89, 0.2);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        .tool-btn img { width: 25px; height: 25px; }
+
+        .input-group { margin-bottom: 15px; text-align: right; }
+        label { display: block; margin-bottom: 5px; font-size: 13px; color: #ccc; }
+
+        input[type="text"] {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #333;
+            background: rgba(0, 0, 0, 0.3); color: white; box-sizing: border-box; outline: none;
+            transition: 0.3s;
+        }
+        input[type="text"]:focus { border-color: var(--primary-gold); box-shadow: 0 0 10px rgba(197, 160, 89, 0.2); }
+
+        .color-group { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+        input[type="color"] { -webkit-appearance: none; border: none; width: 40px; height: 40px; cursor: pointer; background: none; }
+        input[type="color"]::-webkit-color-swatch { border-radius: 50%; border: 2px solid var(--primary-gold); }
+
+        #export-area { margin-top: 10px; display: inline-block; }
+
+        .outer-frame {
+            background: white; padding: 25px; border: 4px solid var(--primary-gold);
+            border-radius: 15px; display: flex; flex-direction: column; align-items: center;
+        }
+
+        .caption-frame {
+            border: 2px solid var(--primary-gold); padding: 8px 20px; border-radius: 8px;
+            background-color: #fdfaf5; margin-top: 20px; min-width: 160px;
+        }
+
+        #caption-text { color: #1a1a2e; font-weight: bold; font-size: 17px; margin: 0; }
+
+        .actions { margin-top: 25px; display: flex; gap: 10px; }
+        .btn { padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; flex: 1; transition: 0.3s; }
+        .btn-png { background-color: #28a745; color: white; }
+        .btn-pdf { background-color: #dc3545; color: white; }
+        .btn:hover { opacity: 0.9; transform: scale(1.05); }
+
+        .footer-rights { margin-top: 30px; padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--primary-gold); font-size: 11px; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <h1>أنشئ باركود (QR Code) لأي رابط بسهولة</h1>
+    
+    <span class="tools-label">أدوات الرفع السريع:</span>
+    <div class="upload-tools">
+        <a href="https://drive.google.com" target="_blank" class="tool-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Google_Drive_icon_%282020%29.svg" alt="Drive">
+            Google Drive
+        </a>
+        <a href="https://www.youtube.com/upload" target="_blank" class="tool-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube">
+            YouTube
+        </a>
+    </div>
+
+    <div class="input-group">
+        <label>الصق الرابط هنا (سيتم توليد الرمز تلقائياً):</label>
+        <input type="text" id="qr-data" placeholder="https://..." oninput="generateQR()">
+    </div>
+
+    <div class="input-group">
+        <label>النص بداخل الإطار السفلي:</label>
+        <input type="text" id="qr-caption" placeholder="مثال: امسح لمشاهدة الدرس" oninput="generateQR()">
+    </div>
+
+    <div class="color-group">
+        <label>لون الباركود:</label>
+        <input type="color" id="qr-color" value="#000000" oninput="generateQR()">
+    </div>
+
+    <div id="export-area">
+        <div class="outer-frame" id="qr-display-area">
+            <div id="qrcode-container"></div>
+            <div id="caption-wrapper" class="caption-frame" style="display: none;">
+                <p id="caption-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-png" onclick="downloadFile('png')">حفظ كـ PNG</button>
+        <button class="btn btn-pdf" onclick="downloadFile('pdf')">حفظ كـ PDF</button>
+    </div>
+
+    <div class="footer-rights">
+        جميع الحقوق محفوظة للإدارية / فاطمة الاسمري &copy; 2025
+    </div>
+</div>
+
+<script>
+    let qrcodeObj = null;
+
+    function generateQR() {
+        const data = document.getElementById('qr-data').value;
+        const caption = document.getElementById('qr-caption').value;
+        const color = document.getElementById('qr-color').value;
+        const container = document.getElementById('qrcode-container');
+        const captionDiv = document.getElementById('caption-text');
+        const captionWrapper = document.getElementById('caption-wrapper');
+
+        container.innerHTML = "";
+        
+        if (data.trim() !== "") {
+            qrcodeObj = new QRCode(container, {
+                text: data,
+                width: 180,
+                height: 180,
+                colorDark: color,
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            if (caption.trim() !== "") {
+                captionWrapper.style.display = "block";
+                captionDiv.innerText = caption;
+            } else {
+                captionWrapper.style.display = "none";
+            }
+        } else {
+            captionWrapper.style.display = "none";
+            qrcodeObj = null;
+        }
+    }
+
+    async function downloadFile(type) {
+        if (!qrcodeObj) { alert("أدخل الرابط أولاً ليتم توليد الرمز"); return; }
+        const element = document.getElementById('qr-display-area');
+        const canvas = await html2canvas(element, { scale: 4, useCORS: true, backgroundColor: "#ffffff" });
+        const imgData = canvas.toDataURL("image/png");
+
+        if (type === 'png') {
+            const link = document.createElement('a');
+            link.download = 'QR-Fatima-Asmari.png';
+            link.href = imgData;
+            link.click();
+        } else {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const imgWidth = 90;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+            pdf.addImage(imgData, 'PNG', (pdfWidth - imgWidth) / 2, 40, imgWidth, imgHeight);
+            pdf.save("QR-Fatima-Asmari.pdf");
+        }
+    }
+    window.onload = generateQR;
+</script>
+
+</body>
+</html>
